@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إليكِ قلبي يا حنونتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:ital@1&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+     
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+      font-family: 'Cairo', sans-serif;
+      color: #333;
+     
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .container {
+      max-width: 90%;
+      padding: 30px;
+      position: relative;
+      z-index: 10;
+    }
+    h1 {
+      font-size: 4.5rem;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255,105,180,0.8);
+      margin-bottom: 20px;
+      font-family: 'Amiri', serif;
+      animation: fadeInDown 2s ease;
+    }
+    .subtitle {
+      font-size: 1.8rem;
+      color: white;
+      margin: 30px 0;
+      line-height: 1.6;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeIn 4s ease;
+    }
+    .btn {
+      display: inline-block;
+      padding: 18px 50px;
+      font-size: 1.5rem;
+      margin: 20px 15px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .yes {
+      background: #ff4757;
+      color: white;
+    }
+    .yes:hover {
+      background: #ff6b81;
+      transform: scale(1.15);
+    }
+    .no {
+      background: #57606f;
+      color: white;
+    }
+    .no:hover {
+      background: #747d8c;
+    }
+    .proposal {
+      font-size: 3.5rem;
+      color: #fff;
+      margin: 60px 0 40px;
+      font-weight: bold;
+      text-shadow: 0 0 30px rgba(255, 0, 100, 0.9);
+      animation: pulse 2s infinite;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .proposal.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .big-heart {
+      font-size: 12rem;
+      color: #ff4757;
+      animation: beat 1.2s infinite;
+      opacity: 0;
+      transition: opacity 1.5s;
+    }
+    .big-heart.show {
+      opacity: 1;
+    }
+    .particles {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-80px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      40% { transform: scale(1.3); }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 3.2rem; }
+      .proposal { font-size: 2.5rem; }
+      .big-heart { font-size: 8rem; }
+      .btn { padding: 15px 35px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <h1>حنوووون</h1>
+    
+    <div class="subtitle">
+      من أول يوم شفتك فيه وأنا حاسس إن الدنيا بقت لونها مختلف...<br>
+      ضحكتك، كلامك، حتى سكوتك.. كله بيرسم ابتسامة جوايا.<br><br>
+      وعشان كده.. عاوز أكمل معاكِ رحلة حياتي.<br>
+    </div>
+
+    <button class="btn yes" onclick="showProposal()">تسمحيلي اطلب طلب </button>
+
+    <div class="proposal" id="question">
+      تتجوزيني؟ 💍
+    </div>
+
+    <div id="response" style="display:none;">
+      <div class="big-heart" id="heart">❤️</div>
+      <h1 style="font-size:3.5rem; margin:30px 0; color:#fff; text-shadow:0 0 20px #e84393;">
+        بحببببببك يا حنونتي🥹💖
+      </h1>
+     
+    </div>
+
+    <!-- الأزرار اللي هتظهر بعد السؤال -->
+    <div id="buttons" style="display:none;">
+      <button class="btn yes" onclick="sayYes()">آآآه ! 💕</button>
+      <button class="btn no" id="noBtn">مش عارفة...</button>
+    </div>
+  </div>
+
+  <script>
+    function showProposal() {
+      document.getElementById("question").classList.add("show");
+      document.getElementById("buttons").style.display = "block";
+    }
+
+    function sayYes() {
+      document.querySelector(".container > .btn").style.display = "none";
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("question").style.display = "none";
+      document.getElementById("response").style.display = "block";
+      createHearts(30);
+    }
+
+    // زرار "مش عارفة" يهرب
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 200);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // قلوب طايرة خفيفة في الخلفية
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.style.position = "absolute";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = "100vh";
+      heart.style.opacity = Math.random() * 0.7 + 0.3;
+      heart.style.transform = `rotate(${Math.random()*60-30}deg)`;
+      heart.style.animation = `float ${Math.random()*8 + 8}s linear`;
+      document.getElementById("particles").appendChild(heart);
+
+      setTimeout(() => heart.remove(), 15000);
+    }
+
+    function createHearts(count) {
+      for(let i=0; i<count; i++) {
+        setTimeout(createHeart, i*200);
+      }
+    }
+
+    // قلوب مستمرة في الخلفية
+    setInterval(createHeart, 1800);
+
+    // أنيميشن القلوب الطايرة
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+        100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
